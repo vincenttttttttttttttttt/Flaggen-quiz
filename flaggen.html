@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Flaggen Quiz</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #1e1e2f, #3a3a7a);
+    color: white;
+}
+
+img {
+    width: 250px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+input, button {
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    background: #00c853;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00e676;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🌍 Flaggen Quiz</h1>
+
+<img id="flag">
+
+<br>
+
+<input type="text" id="answer" placeholder="Welches Land?">
+<br><br>
+
+<button onclick="checkAnswer()">Antwort prüfen</button>
+
+<p id="result"></p>
+<p id="score">Punkte: 0</p>
+
+<script>
+let countries = [
+    {name: "Deutschland", flag: "https://flagcdn.com/w320/de.png"},
+    {name: "Frankreich", flag: "https://flagcdn.com/w320/fr.png"},
+    {name: "Italien", flag: "https://flagcdn.com/w320/it.png"},
+    {name: "Spanien", flag: "https://flagcdn.com/w320/es.png"},
+    {name: "Portugal", flag: "https://flagcdn.com/w320/pt.png"},
+    {name: "Niederlande", flag: "https://flagcdn.com/w320/nl.png"},
+    {name: "Belgien", flag: "https://flagcdn.com/w320/be.png"},
+    {name: "Schweiz", flag: "https://flagcdn.com/w320/ch.png"},
+    {name: "Österreich", flag: "https://flagcdn.com/w320/at.png"},
+    {name: "USA", flag: "https://flagcdn.com/w320/us.png"},
+    {name: "Kanada", flag: "https://flagcdn.com/w320/ca.png"},
+    {name: "Brasilien", flag: "https://flagcdn.com/w320/br.png"},
+    {name: "Argentinien", flag: "https://flagcdn.com/w320/ar.png"},
+    {name: "Japan", flag: "https://flagcdn.com/w320/jp.png"},
+    {name: "China", flag: "https://flagcdn.com/w320/cn.png"},
+    {name: "Indien", flag: "https://flagcdn.com/w320/in.png"},
+    {name: "Australien", flag: "https://flagcdn.com/w320/au.png"},
+    {name: "Südafrika", flag: "https://flagcdn.com/w320/za.png"}
+];
+
+let current;
+let score = 0;
+
+function newRound() {
+    current = countries[Math.floor(Math.random() * countries.length)];
+    document.getElementById("flag").src = current.flag;
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("answer").value = "";
+}
+
+function checkAnswer() {
+    let userAnswer = document.getElementById("answer").value;
+
+    if (userAnswer.toLowerCase() === current.name.toLowerCase()) {
+        document.getElementById("result").innerHTML = "✅ Richtig!";
+        score++;
+    } else {
+        document.getElementById("result").innerHTML = "❌ Falsch! Es war " + current.name;
+    }
+
+    document.getElementById("score").innerHTML = "Punkte: " + score;
+
+    setTimeout(newRound, 1500);
+}
+
+newRound();
+</script>
+
+</body>
+</html>
